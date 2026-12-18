@@ -10,18 +10,36 @@ use App\Models\Category;
 class BookController extends Controller
 {
     public function index(Request $request)
-    {
-        $books = Book::with('category')
-            ->when($request->search, function ($query, $search) {
-                $query->where('title', 'like', "%{$search}%")
-                    ->orWhere('author', 'like', "%{$search}%");
-            })
-            ->orderBy('title')
-            ->paginate(10)
-            ->withQueryString();
+{
+    $overdueDate = today()->subDays(7);
 
-        return view('books.index', compact('books'));
-    }
+    $books = Book::with('category')
+        ->when($request->search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('author', 'like', "%{$search}%");
+            });
+        })
+        // FUNCTION: Filter by status
+        ->when($request->status === 'available', fn ($q) => $q->where('status', 'available'))
+        ->when($request->status === 'borrowed', fn ($q) => $q->where('status', 'borrowed'))
+        ->when($request->status === 'overdue', fn ($q) => $q->where('status', 'borrowed')
+                                                            ->whereDate('borrowed_at', '<', $overdueDate))
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
+
+    // FUNCTION: Dashboard counts
+    $stats = [
+        'total'     => Book::count(),
+        'available' => Book::where('status', 'available')->count(),
+        'borrowed'  => Book::where('status', 'borrowed')->count(),
+        'overdue'   => Book::where('status', 'borrowed')
+                           ->whereDate('borrowed_at', '<', $overdueDate)->count(),
+    ];
+
+    return view('books.index', compact('books', 'stats'));
+}
 
 
     public function create()
@@ -77,4 +95,35 @@ class BookController extends Controller
         return redirect()->route('books.index')
             ->with('success', 'Book deleted.');
     }
+    // FUNCTION 2: Borrow
+public function borrow(Request $request, Book $book)
+{
+    $request->validate([
+        'borrower_name' => 'required|string|max:100',
+    ]);
+
+    if ($book->status === 'borrowed') {
+        return back()->with('error', 'This book is already borrowed.');
+    }
+
+    $book->update([
+        'status' => 'borrowed',
+        'borrower_name' => $request->borrower_name,
+        'borrowed_at' => now(),
+    ]);
+
+    return back()->with('success', 'Book borrowed successfully!');
+}
+
+// FUNCTION 3: Return
+public function returnBook(Book $book)
+{
+    $book->update([
+        'status' => 'available',
+        'borrower_name' => null,
+        'borrowed_at' => null,
+    ]);
+
+    return back()->with('success', 'Book returned. Thank you!');
+}
 }

@@ -1,0 +1,208 @@
+:root:not([data-theme="dark"]), [data-theme="light"] {
+    --blush: #fde8ee;
+    --rose: #f4b6c7;
+    --deep-rose: #d98ba3;
+    --cream: #fffaf6;
+    --ink: #6b4a55;
+
+    /* Pico v2 overrides */
+    --pico-font-family: 'Poppins', sans-serif;
+    --pico-color: var(--ink);
+    --pico-background-color: var(--cream);
+    --pico-primary: var(--deep-rose);
+    --pico-primary-background: var(--deep-rose);
+    --pico-primary-hover: var(--ink);
+    --pico-primary-hover-background: var(--ink);
+    --pico-primary-focus: var(--blush);
+    --pico-primary-underline: transparent;
+    --pico-border-radius: 999px;
+    --pico-form-element-border-color: var(--rose);
+    --pico-form-element-focus-color: var(--deep-rose);
+
+    /* Pico v1 overrides */
+    --primary: var(--deep-rose);
+    --primary-hover: var(--ink);
+    --font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-weight: 300;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 8% 12%, var(--blush) 0, transparent 38%),
+        radial-gradient(circle at 92% 88%, var(--blush) 0, transparent 38%),
+        var(--cream);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* lace scallop edge at the very top */
+body::before {
+    content: "";
+    display: block;
+    height: 14px;
+    background: radial-gradient(circle at 10px 0, var(--rose) 9px, transparent 10px) repeat-x;
+    background-size: 20px 14px;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 24px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--rose);
+}
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+nav li { padding: 0; list-style: none; }
+nav strong {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--deep-rose);
+}
+nav strong::before { content: "🎀 "; }
+nav a { color: var(--deep-rose); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+
+/* ---------- HEADINGS ---------- */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+}
+h1::after { content: " ♡"; color: var(--rose); }
+
+/* ---------- BUTTONS ---------- */
+button, [role="button"], input[type="submit"], .btn {
+    width: auto;
+    background: var(--deep-rose);
+    border: none;
+    color: #fff;
+    padding: 10px 26px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 400;
+    box-shadow: 0 6px 14px rgba(217, 139, 163, .3);
+    transition: .2s;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, [role="button"]:hover, input[type="submit"]:hover, .btn:hover {
+    background: var(--ink);
+    transform: translateY(-2px);
+}
+.btn-soft, button.secondary, [role="button"].secondary {
+    background: var(--blush);
+    color: var(--deep-rose);
+    border: 1px solid var(--rose);
+    box-shadow: none;
+}
+
+/* ---------- FORMS ---------- */
+input, textarea, select {
+    background: #fff;
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    padding: 11px 20px;
+    color: var(--ink);
+    font-family: inherit;
+}
+textarea { border-radius: 22px; }
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--deep-rose);
+    box-shadow: 0 0 0 4px var(--blush);
+}
+/* nav: brand on the left, links grouped on the right */
+nav { justify-content: flex-start; gap: 24px; }
+nav > ul:first-child { margin-right: auto; }
+
+/* login and register forms as a centered card */
+form[action*="login"],
+form[action*="register"] {
+    max-width: 460px;
+    margin: 30px auto;
+    background: #fff;
+    border: 1px solid var(--rose);
+    border-radius: 26px;
+    padding: 32px;
+    box-shadow: 0 10px 28px rgba(217, 139, 163, .18);
+}
+form[action*="login"] button,
+form[action*="register"] button { width: 100%; }
+
+main h1 { text-align: center; }
+
+/* center page titles on the auth pages */
+/* borrow form: name box and button side by side */
+.inline-form { display: flex; gap: 8px; align-items: center; margin: 0; }
+.inline-form input { margin: 0; min-width: 140px; }
+
+/* ---------- SMALLER, CLEANER SIZES ---------- */
+:root { font-size: 87.5% !important; }   /* shrinks everything about 12% */
+
+main, nav { max-width: 1100px; margin-inline: auto; }
+
+h1 { font-size: 2rem; margin-bottom: 1rem; }
+
+/* buttons */
+button, [role="button"], input[type="submit"] {
+    padding: 7px 18px;
+    font-size: .9rem;
+}
+
+/* navbar */
+nav { padding: 10px 24px; }
+nav strong { font-size: 1.6rem; }
+nav button { padding: 6px 16px; }
+
+/* search: input and button side by side */
+.search-form, form[method="GET"] {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.search-form input, form[method="GET"] input { margin: 0; flex: 1; }
+.search-form button, form[method="GET"] button { width: auto; margin: 0; }
+
+/* inputs */
+input, select, textarea { padding: 8px 16px; font-size: .95rem; }
+
+/* table */
+th, td { padding: 10px 14px; font-size: .92rem; }
+td img { width: 50px; height: auto; }
+td form { margin: 0; }
+td button { padding: 5px 14px; font-size: .85rem; }
+.badge { font-size: .75rem; }
+
+td .badge {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--deep-rose);
+    border: 1px solid var(--rose);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .78rem;
+    margin: 2px 4px 2px 0;
+}
+td .badge.badge-overdue {
+    background: #ffe9e9;
+    color: #c0392b;
+    border-color: #f2b5b5;
+}

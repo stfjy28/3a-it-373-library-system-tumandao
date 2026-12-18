@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Library System')</title>
     <link rel="stylesheet" href="{{ asset('css/pico.min.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/coquette.css') }}">
 </head>
 
 <body>
