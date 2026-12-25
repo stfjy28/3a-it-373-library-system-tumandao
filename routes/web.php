@@ -4,6 +4,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BorrowingController;
 
 // Registration
 Route::get('/register', [AuthController::class, 'showRegister'])
@@ -43,8 +44,9 @@ Route::middleware('auth')->group(function () {
 
 // Admin only
 Route::middleware(['auth', 'admin'])->group(function () {
-
     Route::delete('/books/{book}', [BookController::class, 'destroy'])
         ->name('books.destroy');
 
+    Route::get('/borrowings', [BorrowingController::class, 'index'])
+        ->name('borrowings.index');
 });

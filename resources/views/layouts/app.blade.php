@@ -15,7 +15,12 @@
             <li><strong>Library System</strong></li>
         </ul>
         <ul>
-            <li><a href="{{ route('books.index') }}">Books</a></li>
+    <li><a href="{{ route('books.index') }}">Books</a></li>
+    @auth
+        @if(auth()->user()->isAdmin())
+            <li><a href="{{ route('borrowings.index') }}">History</a></li>
+        @endif
+         @endauth
         </ul>
         @auth
             <span>Signed in as {{ auth()->user()->name }}</span>
